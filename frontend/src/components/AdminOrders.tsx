@@ -81,15 +81,26 @@ export function AdminOrders() {
     "Đã hủy",
   ];
 
+  const statusBadgeClass = (st: OrderStatus) =>
+    st === "Chờ xác nhận"
+      ? "status-pending"
+      : st === "Đã xác nhận"
+      ? "status-confirmed"
+      : st === "Đang giao"
+      ? "status-shipping"
+      : st === "Hoàn thành"
+      ? "status-done"
+      : "status-cancelled";
+
   return (
     <div className="admin-container">
-      <div className="admin-header">
+      <div className="admin-header-banner">
         <div>
-          <span className="eyebrow"><span className="eyebrow-line" /> QUẢN TRỊ VIÊN · BOOKNEST</span>
+          <span className="admin-badge-pill">⚡ ADMIN WORKSPACE · ĐIỀU HÀNH ĐƠN HÀNG</span>
           <h2>Quản lý đơn hàng & Tiến độ COD</h2>
           <p className="admin-subhead">Xác nhận đơn, cập nhật tiến độ giao hàng và tự động đối soát tồn kho.</p>
         </div>
-        <button className="secondary-button" onClick={loadOrders} disabled={loading}>
+        <button className="secondary-button refresh-btn" onClick={loadOrders} disabled={loading}>
           {loading ? "Đang tải..." : "Làm mới đơn ↻"}
         </button>
       </div>
@@ -99,20 +110,32 @@ export function AdminOrders() {
 
       {/* KPI Stats Bar */}
       <div className="stats-cards-grid">
-        <div className="stat-card">
-          <span className="stat-label">Tổng đơn hàng</span>
+        <div className="stat-card stat-total">
+          <div className="stat-card-top">
+            <span className="stat-label">Tổng đơn hàng</span>
+            <span className="stat-icon" aria-hidden="true">📦</span>
+          </div>
           <strong className="stat-value">{totalOrders}</strong>
         </div>
-        <div className="stat-card alert-stat">
-          <span className="stat-label">Chờ xác nhận</span>
+        <div className="stat-card stat-pending">
+          <div className="stat-card-top">
+            <span className="stat-label">Chờ xác nhận</span>
+            <span className="stat-icon" aria-hidden="true">⏳</span>
+          </div>
           <strong className="stat-value">{pendingOrders}</strong>
         </div>
-        <div className="stat-card">
-          <span className="stat-label">Đang giao hàng</span>
+        <div className="stat-card stat-shipping">
+          <div className="stat-card-top">
+            <span className="stat-label">Đang giao hàng</span>
+            <span className="stat-icon" aria-hidden="true">🚚</span>
+          </div>
           <strong className="stat-value">{shippingOrders}</strong>
         </div>
-        <div className="stat-card highlight-stat">
-          <span className="stat-label">Doanh thu hoàn thành</span>
+        <div className="stat-card stat-revenue">
+          <div className="stat-card-top">
+            <span className="stat-label">Doanh thu hoàn thành</span>
+            <span className="stat-icon" aria-hidden="true">💰</span>
+          </div>
           <strong className="stat-value">{money(completedRevenue)}</strong>
         </div>
       </div>
@@ -143,7 +166,10 @@ export function AdminOrders() {
             <div key={o.id} className="admin-order-card">
               <div className="admin-order-top">
                 <div>
-                  <strong>Mã đơn: <span className="order-id-badge">{o.id}</span></strong>
+                  <div className="order-meta-row">
+                    <strong>Mã đơn: <span className="order-id-badge">{o.id}</span></strong>
+                    <span className={`status-badge ${statusBadgeClass(o.status)}`}>{o.status}</span>
+                  </div>
                   <span className="order-date">
                     Ngày đặt: {new Date(o.created_at).toLocaleString("vi-VN")}
                   </span>
@@ -156,7 +182,7 @@ export function AdminOrders() {
                     value={o.status}
                     onChange={(e) => handleStatusChange(o.id, e.target.value as OrderStatus)}
                     disabled={updatingId === o.id}
-                    className={`status-select status-${o.status === "Chờ xác nhận" ? "pending" : o.status === "Đã xác nhận" ? "confirmed" : o.status === "Đang giao" ? "shipping" : o.status === "Hoàn thành" ? "done" : "cancelled"}`}
+                    className={`status-select ${statusBadgeClass(o.status)}`}
                   >
                     {STATUS_OPTIONS.map((st) => (
                       <option key={st} value={st}>{st}</option>

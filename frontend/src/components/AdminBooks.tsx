@@ -178,9 +178,9 @@ export function AdminBooks() {
 
   return (
     <div className="admin-container">
-      <div className="admin-header">
+      <div className="admin-header-banner">
         <div>
-          <span className="eyebrow"><span className="eyebrow-line" /> QUẢN TRỊ VIÊN · BOOKNEST</span>
+          <span className="admin-badge-pill">⚡ ADMIN WORKSPACE · QUẢN LÝ KHO SÁCH</span>
           <h2>Quản lý tủ sách & Tồn kho</h2>
           <p className="admin-subhead">Xem toàn bộ danh mục, cập nhật số lượng tồn kho (BR04) và ẩn/hiện sách bán (BR03).</p>
         </div>
