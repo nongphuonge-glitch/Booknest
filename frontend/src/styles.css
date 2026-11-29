@@ -140,6 +140,15 @@ button { cursor: pointer; }
   font-weight: 700;
 }
 
+.brand-logo {
+  height: 38px;
+  width: 38px;
+  object-fit: cover;
+  border-radius: 6px;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
 .brand-accent { color: var(--rose-accent); }
 
 .nav-links {

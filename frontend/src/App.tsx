@@ -245,7 +245,7 @@ export default function App() {
           }}
           aria-label="BookNest - Trang chủ"
         >
-          <span className="brand-mark" aria-hidden="true">✳</span>
+          <img className="brand-logo" src="/booknest-logo.jpg" alt="" />
           <span>Book<span className="brand-accent">Nest</span></span>
         </a>
 
