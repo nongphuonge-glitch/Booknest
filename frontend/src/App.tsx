@@ -569,6 +569,16 @@ export default function App() {
           <span>✨</span> {toast}
         </div>
       )}
+
+      {/* Minimal Bookstore Footer */}
+      {currentTab !== "account" && (
+        <footer className="site-footer">
+          <div className="site-footer-inner">
+            <span className="site-footer-brand">BookNest</span>
+            <span>© 2026 BookNest · Hiệu sách trực tuyến trên Cloudflare Workers & D1</span>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }

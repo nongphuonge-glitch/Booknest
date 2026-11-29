@@ -174,7 +174,7 @@ export function BookCatalog({ isLoggedIn, onAddToCart }: Props) {
                         : "Hết hàng"
                     }
                   >
-                    +
+                    {isLoggedIn && b.stock <= 0 ? "Hết hàng" : "+ Thêm"}
                   </button>
                 </div>
               </div>
